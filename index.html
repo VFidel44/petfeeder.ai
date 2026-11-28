@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>PetFeeder AI - Teachable Machine</title>
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#4f46e5">
+  <meta name="theme-color" content="#e07a5f">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -23,21 +23,21 @@
     }
   </style>
 </head>
-<body class="bg-slate-900 text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between pb-20">
+<body class="bg-[#fff9f3] text-[#3d312a] font-sans antialiased min-h-screen flex flex-col justify-between pb-24">
 
   <!-- Header -->
-  <header class="bg-slate-800/80 backdrop-blur border-b border-slate-700/50 sticky top-0 z-40 px-4 py-3 flex items-center justify-between">
+  <header class="bg-white/95 backdrop-blur border-b border-[#f3dfd1] sticky top-0 z-40 px-4 py-3 flex items-center justify-between shadow-sm">
     <div class="flex items-center space-x-3">
-      <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
+      <div class="w-10 h-10 rounded-2xl bg-[#e07a5f] flex items-center justify-center text-white shadow-md shadow-[#e07a5f]/25">
         <i data-lucide="cpu" class="w-6 h-6"></i>
       </div>
       <div>
-        <h1 class="font-bold text-lg leading-tight text-white">PetFeeder AI</h1>
-        <p class="text-xs text-indigo-400 font-medium">Modelo Teachable Machine</p>
+        <h1 class="font-bold text-lg leading-tight text-[#3d312a]">PetFeeder AI</h1>
+        <p class="text-xs text-[#c86449] font-medium">Modelo Teachable Machine</p>
       </div>
     </div>
-    <div id="aiStatusBadge" class="flex items-center space-x-2 bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs px-2.5 py-1 rounded-full">
-      <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+    <div id="aiStatusBadge" class="flex items-center space-x-2 bg-[#fff3e6] border border-[#f2cc8f] text-[#9c6615] text-xs px-2.5 py-1 rounded-full font-medium">
+      <span class="w-2 h-2 rounded-full bg-[#e9a84c] animate-pulse"></span>
       <span id="aiStatusText">Cargando Modelo...</span>
     </div>
   </header>
@@ -47,17 +47,22 @@
 
     <!-- SECCIÓN 1: PANEL / DASHBOARD -->
     <section id="sec-dashboard" class="space-y-4">
-      <div class="bg-gradient-to-br from-indigo-900/40 to-slate-800/60 border border-indigo-500/20 rounded-2xl p-4 shadow-xl">
-        <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">Resumen de hoy</h2>
+      <div class="bg-white border border-[#f3dfd1] rounded-3xl p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-xs font-bold text-[#8c7365] uppercase tracking-wider">Resumen de hoy</h2>
+          <button onclick="requestNotificationPermission()" class="text-[11px] bg-[#fff3e6] hover:bg-[#ffe5d9] text-[#c86449] border border-[#f3dfd1] px-2.5 py-1 rounded-full font-medium transition flex items-center gap-1">
+            <i data-lucide="bell" class="w-3 h-3"></i> Avisos fin de día
+          </button>
+        </div>
         <div id="dashboardPetSummary" class="space-y-3">
           <!-- Dinámico -->
         </div>
       </div>
 
       <div>
-        <h3 class="text-md font-bold text-white mb-3 flex items-center justify-between">
+        <h3 class="text-md font-bold text-[#3d312a] mb-3 flex items-center justify-between">
           <span>Tus Mascotas</span>
-          <button onclick="switchTab('pets')" class="text-xs text-indigo-400 font-medium flex items-center gap-1 hover:underline">
+          <button onclick="switchTab('pets')" class="text-xs text-[#c86449] font-semibold flex items-center gap-1 hover:underline">
             <i data-lucide="plus-circle" class="w-4 h-4"></i> Añadir / Editar
           </button>
         </h3>
@@ -69,54 +74,54 @@
 
     <!-- SECCIÓN 2: CÁMARA AI CON TEACHABLE MACHINE -->
     <section id="sec-camera" class="hidden space-y-4">
-      <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4 space-y-4 shadow-xl">
+      <div class="bg-white border border-[#f3dfd1] rounded-3xl p-4 space-y-4 shadow-sm">
         <div class="flex justify-between items-center">
-          <h2 class="text-md font-bold text-white flex items-center gap-2">
-            <i data-lucide="camera" class="w-5 h-5 text-indigo-400"></i> Reconocimiento en Vivo
+          <h2 class="text-md font-bold text-[#3d312a] flex items-center gap-2">
+            <i data-lucide="camera" class="w-5 h-5 text-[#e07a5f]"></i> Reconocimiento en Vivo
           </h2>
-          <span id="cameraStatus" class="text-xs text-slate-400">Cámara Inactiva</span>
+          <span id="cameraStatus" class="text-xs text-[#8c7365]">Cámara Inactiva</span>
         </div>
 
-        <div class="relative bg-slate-950 rounded-xl aspect-video overflow-hidden border border-slate-800 flex items-center justify-center">
+        <div class="relative bg-[#fff3e6] rounded-2xl aspect-video overflow-hidden border border-[#f3dfd1] flex items-center justify-center">
           <video id="videoFeed" class="w-full h-full object-cover hidden" autoplay playsinline muted></video>
           
           <div id="cameraPlaceholder" class="text-center p-6 space-y-2">
-            <i data-lucide="camera-off" class="w-10 h-10 text-slate-600 mx-auto"></i>
-            <p class="text-xs text-slate-400">Inicia la cámara para clasificar con tu modelo de Teachable Machine.</p>
+            <i data-lucide="camera-off" class="w-10 h-10 text-[#c9ad9c] mx-auto"></i>
+            <p class="text-xs text-[#7c6558]">Inicia la cámara para clasificar con tu modelo de Teachable Machine.</p>
           </div>
 
           <!-- Solo aparece si reconoce a una de tus mascotas -->
-          <div id="aiBoundingBox" class="hidden absolute border-2 border-emerald-400 bg-emerald-500/10 rounded-xl transition-all duration-300 flex flex-col justify-start p-3 shadow-xl inset-6 backdrop-blur-[2px]">
-            <div class="bg-slate-900/90 text-white p-2.5 rounded-lg border border-emerald-500/50 shadow-md">
-              <h4 id="detectedPetName" class="font-extrabold text-sm text-emerald-400">Mascota</h4>
-              <p class="text-xs text-slate-200 mt-0.5">Comida ingerida hoy: <span id="detectedPetGrams" class="font-bold text-white">0g</span></p>
+          <div id="aiBoundingBox" class="hidden absolute border-2 border-[#4ea885] bg-[#e8f6f0]/40 rounded-2xl transition-all duration-300 flex flex-col justify-start p-3 shadow-md inset-6 backdrop-blur-[1px]">
+            <div class="bg-white/95 text-[#3d312a] p-2.5 rounded-xl border border-[#b7e4d3] shadow-sm">
+              <h4 id="detectedPetName" class="font-extrabold text-sm text-[#2d7a5d]">Mascota</h4>
+              <p class="text-xs text-[#5c493e] mt-0.5">Comida ingerida hoy: <span id="detectedPetGrams" class="font-bold text-[#3d312a]">0g</span></p>
             </div>
           </div>
         </div>
 
         <div class="flex gap-2">
-          <button id="btnToggleCamera" onclick="toggleCamera()" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm py-2.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/30">
+          <button id="btnToggleCamera" onclick="toggleCamera()" class="flex-1 bg-[#e07a5f] hover:bg-[#cf694e] text-white font-semibold text-sm py-2.5 rounded-2xl transition flex items-center justify-center gap-2 shadow-sm">
             <i data-lucide="video" class="w-4 h-4"></i> Encender Cámara
           </button>
         </div>
       </div>
 
       <!-- Card para Registrar Alimentación Detectada -->
-      <div id="scanResultsCard" class="hidden bg-slate-800 border border-slate-700 rounded-2xl p-4 space-y-3">
-        <h3 class="text-sm font-bold text-white flex items-center gap-2">
-          <i data-lucide="utensils" class="w-4 h-4 text-emerald-400"></i> Registrar Alimentación
+      <div id="scanResultsCard" class="hidden bg-white border border-[#f3dfd1] rounded-3xl p-4 space-y-3 shadow-sm">
+        <h3 class="text-sm font-bold text-[#3d312a] flex items-center gap-2">
+          <i data-lucide="utensils" class="w-4 h-4 text-[#4ea885]"></i> Registrar Alimentación
         </h3>
         <div class="space-y-2">
-          <label class="text-xs text-slate-400">Mascota identificada:</label>
-          <select id="selectPetToFeed" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+          <label class="text-xs text-[#7c6558]">Mascota identificada:</label>
+          <select id="selectPetToFeed" class="w-full bg-[#fff9f3] border border-[#edd8c8] text-[#3d312a] rounded-2xl px-3 py-2 text-sm focus:outline-none focus:border-[#e07a5f]">
             <!-- Dinámico -->
           </select>
         </div>
         <div class="space-y-2">
-          <label class="text-xs text-slate-400">Cantidad consumida (gramos):</label>
-          <input type="number" id="inputGramsFed" value="50" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+          <label class="text-xs text-[#7c6558]">Cantidad consumida (gramos):</label>
+          <input type="number" id="inputGramsFed" value="50" class="w-full bg-[#fff9f3] border border-[#edd8c8] text-[#3d312a] rounded-2xl px-3 py-2 text-sm focus:outline-none focus:border-[#e07a5f]">
         </div>
-        <button onclick="recordFeeding()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-sm py-2.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/30">
+        <button onclick="recordFeeding()" class="w-full bg-[#4ea885] hover:bg-[#3f9372] text-white font-semibold text-sm py-2.5 rounded-2xl transition flex items-center justify-center gap-2 shadow-sm">
           <i data-lucide="save" class="w-4 h-4"></i> Guardar Ingesta
         </button>
       </div>
@@ -125,56 +130,56 @@
     <!-- SECCIÓN 3: GESTIÓN DE MASCOTAS Y CONFIGURACIÓN MODELO -->
     <section id="sec-pets" class="hidden space-y-4">
       <!-- Configuración del Modelo de Teachable Machine -->
-      <div class="bg-slate-800 border border-indigo-500/30 rounded-2xl p-4 space-y-3 shadow-xl">
-        <h2 class="text-xs font-bold text-indigo-400 uppercase tracking-wider flex items-center gap-2">
+      <div class="bg-white border border-[#f3dfd1] rounded-3xl p-4 space-y-3 shadow-sm">
+        <h2 class="text-xs font-bold text-[#c86449] uppercase tracking-wider flex items-center gap-2">
           <i data-lucide="link" class="w-4 h-4"></i> Enlace Teachable Machine
         </h2>
         <div>
-          <label class="text-[11px] text-slate-400 block mb-1">Pega aquí la URL de tu modelo exportado:</label>
-          <input type="text" id="tmModelUrl" placeholder="https://teachablemachine.withgoogle.com/models/..." class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-indigo-500">
+          <label class="text-[11px] text-[#7c6558] block mb-1">Pega aquí la URL de tu modelo exportado:</label>
+          <input type="text" id="tmModelUrl" placeholder="https://teachablemachine.withgoogle.com/models/..." class="w-full bg-[#fff9f3] border border-[#edd8c8] text-[#3d312a] rounded-2xl px-3 py-2 text-xs focus:outline-none focus:border-[#e07a5f]">
         </div>
-        <button onclick="saveAndLoadTMModel()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs py-2 rounded-xl transition">
+        <button onclick="saveAndLoadTMModel()" class="w-full bg-[#e07a5f] hover:bg-[#cf694e] text-white font-semibold text-xs py-2.5 rounded-2xl transition">
           Cargar Modelo Personalizado
         </button>
       </div>
 
-      <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4 space-y-4 shadow-xl">
-        <h2 class="text-md font-bold text-white flex items-center gap-2">
-          <i data-lucide="dog" class="w-5 h-5 text-indigo-400"></i> Registrar Nueva Mascota
+      <div class="bg-white border border-[#f3dfd1] rounded-3xl p-4 space-y-4 shadow-sm">
+        <h2 class="text-md font-bold text-[#3d312a] flex items-center gap-2">
+          <i data-lucide="dog" class="w-5 h-5 text-[#e07a5f]"></i> Registrar Nueva Mascota
         </h2>
         
         <form id="petForm" onsubmit="handlePetSubmit(event)" class="space-y-3">
           <div>
-            <label class="text-xs text-slate-400 block mb-1">Nombre (Debe ser IDÉNTICO a la clase de Teachable Machine)</label>
-            <input type="text" id="petName" required placeholder="Ej. Chispita, Michi" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+            <label class="text-xs text-[#7c6558] block mb-1">Nombre (Debe ser IDÉNTICO a la clase de Teachable Machine)</label>
+            <input type="text" id="petName" required placeholder="Ej. Chispita, Michi" class="w-full bg-[#fff9f3] border border-[#edd8c8] text-[#3d312a] rounded-2xl px-3 py-2 text-sm focus:outline-none focus:border-[#e07a5f]">
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="text-xs text-slate-400 block mb-1">Tipo de Animal</label>
-              <select id="petType" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+              <label class="text-xs text-[#7c6558] block mb-1">Tipo de Animal</label>
+              <select id="petType" class="w-full bg-[#fff9f3] border border-[#edd8c8] text-[#3d312a] rounded-2xl px-3 py-2 text-sm focus:outline-none focus:border-[#e07a5f]">
                 <option value="Gato">Gato 🐱</option>
                 <option value="Perro">Perro 🐶</option>
                 <option value="Otro">Otro 🐾</option>
               </select>
             </div>
             <div>
-              <label class="text-xs text-slate-400 block mb-1">Ración Diaria (g)</label>
-              <input type="number" id="petTargetGrams" required placeholder="Ej. 120" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+              <label class="text-xs text-[#7c6558] block mb-1">Ración Diaria (g)</label>
+              <input type="number" id="petTargetGrams" required placeholder="Ej. 120" class="w-full bg-[#fff9f3] border border-[#edd8c8] text-[#3d312a] rounded-2xl px-3 py-2 text-sm focus:outline-none focus:border-[#e07a5f]">
             </div>
           </div>
 
           <div>
-            <label class="text-xs text-slate-400 block mb-1">Foto para el perfil (Opcional)</label>
+            <label class="text-xs text-[#7c6558] block mb-1">Foto para el perfil (Opcional)</label>
             <input 
               type="file" 
               id="petImageInput" 
               accept="image/*" 
-              class="w-full bg-slate-900 border border-slate-700 text-xs text-slate-400 rounded-xl px-3 py-2 focus:outline-none focus:border-indigo-500 file:mr-3 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white"
+              class="w-full bg-[#fff9f3] border border-[#edd8c8] text-xs text-[#7c6558] rounded-2xl px-3 py-2 focus:outline-none focus:border-[#e07a5f] file:mr-3 file:py-1 file:px-2.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#ffe5d9] file:text-[#b5533a]"
             >
           </div>
 
-          <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm py-2.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/30">
+          <button type="submit" class="w-full bg-[#e07a5f] hover:bg-[#cf694e] text-white font-semibold text-sm py-2.5 rounded-2xl transition flex items-center justify-center gap-2 shadow-sm">
             <i data-lucide="plus" class="w-4 h-4"></i> Guardar Perfil
           </button>
         </form>
@@ -182,7 +187,7 @@
 
       <!-- Perfiles Registrados -->
       <div class="space-y-3">
-        <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider">Perfiles Registrados</h3>
+        <h3 class="text-xs font-bold text-[#8c7365] uppercase tracking-wider">Perfiles Registrados</h3>
         <div id="petsFullList" class="space-y-3">
           <!-- Dinámico -->
         </div>
@@ -191,9 +196,9 @@
 
     <!-- SECCIÓN 4: HISTORIAL -->
     <section id="sec-history" class="hidden space-y-4">
-      <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4 space-y-3 shadow-xl">
-        <h2 class="text-md font-bold text-white flex items-center gap-2">
-          <i data-lucide="history" class="w-5 h-5 text-indigo-400"></i> Historial de Ingestas
+      <div class="bg-white border border-[#f3dfd1] rounded-3xl p-4 space-y-3 shadow-sm">
+        <h2 class="text-md font-bold text-[#3d312a] flex items-center gap-2">
+          <i data-lucide="history" class="w-5 h-5 text-[#e07a5f]"></i> Historial de Ingestas
         </h2>
         <div id="historyLogsList" class="space-y-2">
           <!-- Dinámico -->
@@ -204,28 +209,28 @@
   </main>
 
   <!-- MODAL MANUAL -->
-  <div id="manualFeedModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 w-full max-w-sm space-y-4 shadow-2xl">
+  <div id="manualFeedModal" class="hidden fixed inset-0 bg-[#3d312a]/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white border border-[#f3dfd1] rounded-3xl p-5 w-full max-w-sm space-y-4 shadow-xl">
       <div class="flex justify-between items-center">
-        <h3 class="font-bold text-white text-md flex items-center gap-2">
-          <i data-lucide="edit-3" class="w-4 h-4 text-indigo-400"></i> Actualizar Alimento
+        <h3 class="font-bold text-[#3d312a] text-md flex items-center gap-2">
+          <i data-lucide="edit-3" class="w-4 h-4 text-[#e07a5f]"></i> Actualizar Alimento
         </h3>
-        <button onclick="closeManualFeedModal()" class="text-slate-400 hover:text-white">
+        <button onclick="closeManualFeedModal()" class="text-[#8c7365] hover:text-[#3d312a]">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <p id="modalPetName" class="text-xs text-slate-300">Añade o modifica los gramos ingeridos para esta mascota:</p>
+      <p id="modalPetName" class="text-xs text-[#6e584b]">Añade o modifica los gramos ingeridos para esta mascota:</p>
       
       <div class="space-y-2">
-        <label class="text-xs text-slate-400 block">Gramos a agregar (+g):</label>
-        <input type="number" id="modalInputGrams" value="30" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-indigo-500">
+        <label class="text-xs text-[#7c6558] block">Gramos a agregar (+g):</label>
+        <input type="number" id="modalInputGrams" value="30" class="w-full bg-[#fff9f3] border border-[#edd8c8] text-[#3d312a] rounded-2xl px-3 py-2 text-sm focus:outline-none focus:border-[#e07a5f]">
       </div>
 
       <div class="flex gap-2">
-        <button onclick="submitManualFeed()" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs py-2.5 rounded-xl transition">
+        <button onclick="submitManualFeed()" class="flex-1 bg-[#e07a5f] hover:bg-[#cf694e] text-white font-semibold text-xs py-2.5 rounded-2xl transition">
           + Agregar Gramos
         </button>
-        <button onclick="resetPetGrams()" class="bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs px-3 rounded-xl transition border border-rose-500/30">
+        <button onclick="resetPetGrams()" class="bg-[#fde8e4] hover:bg-[#fbd5ce] text-[#b84a39] font-medium text-xs px-3 rounded-2xl transition border border-[#f5c2b8]">
           Reiniciar a 0g
         </button>
       </div>
@@ -233,21 +238,21 @@
   </div>
 
   <!-- Bottom Navigation -->
-  <nav class="fixed bottom-0 left-0 right-0 bg-slate-800/90 backdrop-blur border-t border-slate-700/60 z-50">
+  <nav class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-[#f3dfd1] z-50">
     <div class="max-w-md mx-auto grid grid-cols-4 px-2 py-2">
-      <button onclick="switchTab('dashboard')" id="nav-dashboard" class="flex flex-col items-center justify-center py-1 text-indigo-400">
+      <button onclick="switchTab('dashboard')" id="nav-dashboard" class="flex flex-col items-center justify-center py-1 text-[#e07a5f]">
         <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-        <span class="text-[10px] font-medium mt-1">Inicio</span>
+        <span class="text-[10px] font-semibold mt-1">Inicio</span>
       </button>
-      <button onclick="switchTab('camera')" id="nav-camera" class="flex flex-col items-center justify-center py-1 text-slate-400 hover:text-white">
+      <button onclick="switchTab('camera')" id="nav-camera" class="flex flex-col items-center justify-center py-1 text-[#8c7365] hover:text-[#3d312a]">
         <i data-lucide="camera" class="w-5 h-5"></i>
         <span class="text-[10px] font-medium mt-1">Cámara AI</span>
       </button>
-      <button onclick="switchTab('pets')" id="nav-pets" class="flex flex-col items-center justify-center py-1 text-slate-400 hover:text-white">
+      <button onclick="switchTab('pets')" id="nav-pets" class="flex flex-col items-center justify-center py-1 text-[#8c7365] hover:text-[#3d312a]">
         <i data-lucide="paw-print" class="w-5 h-5"></i>
         <span class="text-[10px] font-medium mt-1">Mascotas</span>
       </button>
-      <button onclick="switchTab('history')" id="nav-history" class="flex flex-col items-center justify-center py-1 text-slate-400 hover:text-white">
+      <button onclick="switchTab('history')" id="nav-history" class="flex flex-col items-center justify-center py-1 text-[#8c7365] hover:text-[#3d312a]">
         <i data-lucide="clock" class="w-5 h-5"></i>
         <span class="text-[10px] font-medium mt-1">Historial</span>
       </button>
@@ -262,16 +267,18 @@
     let tmModel = null;
     let classificationInterval = null;
     let midnightTimer = null;
+    let reminderCheckInterval = null;
     let selectedPetForManualFeed = null;
     let tmModelUrl = localStorage.getItem('petfeeder_tm_url') || '';
 
     window.addEventListener('DOMContentLoaded', async () => {
       lucide.createIcons();
       loadFromLocalStorage();
-      checkDailyReset(); 
-      scheduleMidnightReset(); 
+      checkDailyReset();
+      scheduleMidnightReset();
+      startEndOfDayReminderWatcher();
       renderAll();
-      
+
       if (tmModelUrl) {
         document.getElementById('tmModelUrl').value = tmModelUrl;
         await loadTMModel(tmModelUrl);
@@ -283,11 +290,28 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         checkDailyReset();
+        checkEndOfDayGoalNotifications();
       }
     });
 
+    function getLocalDateKey(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDateTime(now = new Date()) {
+      const day = String(now.getDate()).padStart(2, '0');
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const year = now.getFullYear();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      return `${day}/${month}/${year}, ${hours}:${minutes}`;
+    }
+
     function checkDailyReset() {
-      const todayStr = new Date().toISOString().split('T')[0]; 
+      const todayStr = getLocalDateKey();
       const lastSavedDate = localStorage.getItem('petfeeder_last_date');
 
       if (!lastSavedDate) {
@@ -297,6 +321,7 @@
           pet.currentGrams = 0;
         });
         localStorage.setItem('petfeeder_last_date', todayStr);
+        localStorage.removeItem('petfeeder_notified_date');
         saveToLocalStorage();
         renderAll();
       }
@@ -307,14 +332,73 @@
 
       const now = new Date();
       const midnight = new Date();
-      midnight.setHours(24, 0, 0, 0); 
+      midnight.setHours(24, 0, 0, 0);
 
       const timeUntilMidnight = midnight.getTime() - now.getTime();
 
       midnightTimer = setTimeout(() => {
         checkDailyReset();
-        scheduleMidnightReset(); 
+        scheduleMidnightReset();
       }, timeUntilMidnight);
+    }
+
+    // NOTIFICACIONES NATIVAS CUANDO SE ACERCA EL FIN DEL DÍA (A PARTIR DE LAS 22:00)
+    async function requestNotificationPermission() {
+      if (!('Notification' in window)) {
+        alert("Este navegador no soporta notificaciones en la barra del sistema.");
+        return;
+      }
+
+      if (Notification.permission === 'granted') {
+        alert("Las notificaciones de fin de día ya están activadas.");
+        checkEndOfDayGoalNotifications(true);
+        return;
+      }
+
+      const permission = await Notification.requestPermission();
+      if (permission === 'granted') {
+        alert("¡Avisos activados! Te avisaremos si alguna mascota no cumplió su meta diaria antes de medianoche.");
+        checkEndOfDayGoalNotifications(true);
+      } else {
+        alert("No se concedió permiso de notificaciones.");
+      }
+    }
+
+    function startEndOfDayReminderWatcher() {
+      checkEndOfDayGoalNotifications();
+      if (reminderCheckInterval) clearInterval(reminderCheckInterval);
+      reminderCheckInterval = setInterval(() => {
+        checkEndOfDayGoalNotifications();
+      }, 60000);
+    }
+
+    function checkEndOfDayGoalNotifications(forceTest = false) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+
+      const now = new Date();
+      const todayKey = getLocalDateKey(now);
+      const isNearEndOfDay = now.getHours() >= 22; // Últimas 2 horas del día (22:00 a 23:59)
+
+      if (!isNearEndOfDay && !forceTest) return;
+
+      const alreadyNotifiedToday = localStorage.getItem('petfeeder_notified_date') === todayKey;
+      if (alreadyNotifiedToday && !forceTest) return;
+
+      const incompletePets = pets.filter(pet => pet.currentGrams < pet.targetGrams);
+      if (incompletePets.length === 0) return;
+
+      incompletePets.forEach(pet => {
+        const missing = pet.targetGrams - pet.currentGrams;
+        new Notification(`PetFeeder AI · Meta pendiente`, {
+          body: `La mascota ${pet.name} aún no cumplió su meta diaria de alimentación (le faltan ${missing}g de ${pet.targetGrams}g).`,
+          icon: pet.photo || 'manifest.json',
+          tag: `petfeeder-goal-${pet.id}-${todayKey}`
+        });
+      });
+
+      if (!forceTest) {
+        localStorage.setItem('petfeeder_notified_date', todayKey);
+      }
     }
 
     async function saveAndLoadTMModel() {
@@ -341,10 +425,12 @@
         tmModel = await tmImage.load(modelURL, metadataURL);
         
         const badge = document.getElementById('aiStatusBadge');
-        badge.className = "flex items-center space-x-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs px-2.5 py-1 rounded-full";
+        badge.className = "flex items-center space-x-2 bg-[#e8f6f0] border border-[#b7e4d3] text-[#2d7a5d] text-xs px-2.5 py-1 rounded-full font-medium";
         document.getElementById('aiStatusText').innerText = "IA Personalizada Lista";
       } catch (err) {
         console.error("Error al cargar Teachable Machine:", err);
+        const badge = document.getElementById('aiStatusBadge');
+        badge.className = "flex items-center space-x-2 bg-[#fde8e4] border border-[#f5c2b8] text-[#b84a39] text-xs px-2.5 py-1 rounded-full font-medium";
         document.getElementById('aiStatusText').innerText = "Error Modelo URL";
       }
     }
@@ -353,11 +439,10 @@
       const savedPets = localStorage.getItem('petfeeder_pets');
       const savedHistory = localStorage.getItem('petfeeder_history');
 
-      // 1. INICIALIZACIÓN VACÍA (Sin perfiles por defecto)
       if (savedPets !== null) {
         pets = JSON.parse(savedPets);
       } else {
-        pets = []; 
+        pets = [];
         saveToLocalStorage();
       }
 
@@ -382,14 +467,14 @@
       ['dashboard', 'camera', 'pets', 'history'].forEach(t => {
         document.getElementById(`sec-${t}`).classList.add('hidden');
         const navBtn = document.getElementById(`nav-${t}`);
-        navBtn.classList.remove('text-indigo-400');
-        navBtn.classList.add('text-slate-400');
+        navBtn.classList.remove('text-[#e07a5f]', 'font-semibold');
+        navBtn.classList.add('text-[#8c7365]');
       });
 
       document.getElementById(`sec-${tab}`).classList.remove('hidden');
       const activeNav = document.getElementById(`nav-${tab}`);
-      activeNav.classList.remove('text-slate-400');
-      activeNav.classList.add('text-indigo-400');
+      activeNav.classList.remove('text-[#8c7365]');
+      activeNav.classList.add('text-[#e07a5f]', 'font-semibold');
 
       if (tab !== 'camera' && mediaStream) {
         stopCamera();
@@ -499,20 +584,11 @@
 
       selectedPetForManualFeed.currentGrams += addedGrams;
 
-      // 2. FORMATO DE FECHA Y HORA REAL EN EL HISTORIAL
-      const now = new Date();
-      const day = String(now.getDate()).padStart(2, '0');
-      const month = String(now.getMonth() + 1).padStart(2, '0');
-      const year = now.getFullYear();
-      const hours = String(now.getHours()).padStart(2, '0');
-      const minutes = String(now.getMinutes()).padStart(2, '0');
-      const timeStr = `${day}/${month}/${year}, ${hours}:${minutes}`;
-
       historyLogs.push({
         id: Date.now(),
         petName: selectedPetForManualFeed.name,
         grams: addedGrams,
-        time: timeStr
+        time: formatDateTime()
       });
 
       saveToLocalStorage();
@@ -543,8 +619,8 @@
       const quickListContainer = document.getElementById('petsQuickList');
 
       if (pets.length === 0) {
-        summaryContainer.innerHTML = `<p class="text-xs text-slate-400">No hay mascotas registradas.</p>`;
-        quickListContainer.innerHTML = `<p class="text-xs text-slate-400 col-span-2">Agrega una mascota en la pestaña Mascotas.</p>`;
+        summaryContainer.innerHTML = `<p class="text-xs text-[#7c6558]">No hay mascotas registradas.</p>`;
+        quickListContainer.innerHTML = `<p class="text-xs text-[#7c6558] col-span-2">Agrega una mascota en la pestaña Mascotas.</p>`;
         return;
       }
 
@@ -553,22 +629,22 @@
         return `
           <div class="space-y-1">
             <div class="flex justify-between text-xs">
-              <span class="font-medium text-white">${pet.name} (${pet.type})</span>
-              <span class="text-slate-400">${pet.currentGrams} / ${pet.targetGrams}g (${percent}%)</span>
+              <span class="font-semibold text-[#3d312a]">${pet.name} (${pet.type})</span>
+              <span class="text-[#7c6558]">${pet.currentGrams} / ${pet.targetGrams}g (${percent}%)</span>
             </div>
-            <div class="w-full bg-slate-700/50 rounded-full h-2 overflow-hidden">
-              <div class="bg-indigo-500 h-full rounded-full transition-all duration-500" style="width: ${percent}%"></div>
+            <div class="w-full bg-[#fff3e6] rounded-full h-2.5 overflow-hidden border border-[#f3dfd1]">
+              <div class="bg-[#e07a5f] h-full rounded-full transition-all duration-500" style="width: ${percent}%"></div>
             </div>
           </div>
         `;
       }).join('');
 
       quickListContainer.innerHTML = pets.map(pet => `
-        <div class="bg-slate-800 border border-slate-700/60 rounded-xl p-3 flex items-center space-x-3">
-          <img src="${pet.photo}" alt="${pet.name}" class="w-12 h-12 rounded-lg object-cover border border-slate-600">
+        <div class="bg-white border border-[#f3dfd1] rounded-2xl p-3 flex items-center space-x-3 shadow-sm">
+          <img src="${pet.photo}" alt="${pet.name}" class="w-12 h-12 rounded-xl object-cover border border-[#edd8c8]">
           <div class="overflow-hidden">
-            <h4 class="font-bold text-sm text-white truncate">${pet.name}</h4>
-            <p class="text-xs text-slate-400">${pet.type}</p>
+            <h4 class="font-bold text-sm text-[#3d312a] truncate">${pet.name}</h4>
+            <p class="text-xs text-[#8c7365]">${pet.type}</p>
           </div>
         </div>
       `).join('');
@@ -577,25 +653,25 @@
     function renderPetsList() {
       const container = document.getElementById('petsFullList');
       if (pets.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400">No hay perfiles.</p>`;
+        container.innerHTML = `<p class="text-xs text-[#7c6558]">No hay perfiles.</p>`;
         return;
       }
 
       container.innerHTML = pets.map(pet => `
-        <div class="bg-slate-800 border border-slate-700 rounded-xl p-3 flex items-center justify-between">
+        <div class="bg-white border border-[#f3dfd1] rounded-2xl p-3 flex items-center justify-between shadow-sm">
           <div class="flex items-center space-x-3">
-            <img src="${pet.photo}" alt="${pet.name}" class="w-14 h-14 rounded-xl object-cover border border-slate-600">
+            <img src="${pet.photo}" alt="${pet.name}" class="w-14 h-14 rounded-2xl object-cover border border-[#edd8c8]">
             <div>
-              <h4 class="font-bold text-sm text-white">${pet.name}</h4>
-              <p class="text-xs text-slate-400">Tipo: ${pet.type} | Meta: ${pet.targetGrams}g</p>
-              <p class="text-xs text-indigo-400 font-medium">Consumido hoy: ${pet.currentGrams}g</p>
+              <h4 class="font-bold text-sm text-[#3d312a]">${pet.name}</h4>
+              <p class="text-xs text-[#7c6558]">Tipo: ${pet.type} | Meta: ${pet.targetGrams}g</p>
+              <p class="text-xs text-[#c86449] font-semibold">Consumido hoy: ${pet.currentGrams}g</p>
             </div>
           </div>
           <div class="flex items-center space-x-1">
-            <button onclick="openManualFeedModal(${pet.id})" title="Modificar alimento" class="bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 p-2 rounded-lg transition border border-indigo-500/30">
+            <button onclick="openManualFeedModal(${pet.id})" title="Modificar alimento" class="bg-[#ffe5d9] hover:bg-[#fbd5ce] text-[#b5533a] p-2 rounded-xl transition border border-[#f3dfd1]">
               <i data-lucide="utensils" class="w-4 h-4"></i>
             </button>
-            <button onclick="deletePet(${pet.id})" title="Eliminar perfil" class="text-rose-400 hover:text-rose-300 p-2">
+            <button onclick="deletePet(${pet.id})" title="Eliminar perfil" class="text-[#c95b48] hover:bg-[#fde8e4] p-2 rounded-xl transition">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
             </button>
           </div>
@@ -615,24 +691,23 @@
     function renderHistory() {
       const container = document.getElementById('historyLogsList');
       if (historyLogs.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No hay ingestas registradas aún.</p>`;
+        container.innerHTML = `<p class="text-xs text-[#7c6558] text-center py-4">No hay ingestas registradas aún.</p>`;
         return;
       }
 
       container.innerHTML = historyLogs.slice().reverse().map(log => `
-        <div class="bg-slate-900/60 border border-slate-700/50 rounded-xl p-2.5 flex items-center justify-between text-xs">
+        <div class="bg-[#fff9f3] border border-[#f3dfd1] rounded-2xl p-2.5 flex items-center justify-between text-xs">
           <div class="flex items-center gap-2">
-            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+            <i data-lucide="check-circle" class="w-4 h-4 text-[#4ea885]"></i>
             <div>
-              <span class="font-bold text-white">${log.petName}</span> consumió <span class="text-indigo-400 font-bold">${log.grams}g</span>
+              <span class="font-bold text-[#3d312a]">${log.petName}</span> consumió <span class="text-[#c86449] font-bold">${log.grams}g</span>
             </div>
           </div>
-          <span class="text-slate-500">${log.time}</span>
+          <span class="text-[#8c7365]">${log.time}</span>
         </div>
       `).join('');
     }
 
-    // CONTROL DE CÁMARA
     async function toggleCamera() {
       const video = document.getElementById('videoFeed');
       const placeholder = document.getElementById('cameraPlaceholder');
@@ -657,7 +732,8 @@
         video.classList.remove('hidden');
         placeholder.classList.add('hidden');
         status.innerText = "Teachable Machine Escaneando...";
-        status.classList.add("text-emerald-400");
+        status.classList.remove("text-[#8c7365]");
+        status.classList.add("text-[#2d7a5d]", "font-medium");
         btn.innerText = "Apagar Cámara";
 
         bbox.classList.add('hidden');
@@ -682,16 +758,17 @@
         mediaStream.getTracks().forEach(track => track.stop());
         mediaStream = null;
       }
+      const status = document.getElementById('cameraStatus');
       document.getElementById('videoFeed').classList.add('hidden');
       document.getElementById('cameraPlaceholder').classList.remove('hidden');
       document.getElementById('aiBoundingBox').classList.add('hidden');
-      document.getElementById('cameraStatus').innerText = "Cámara Inactiva";
-      document.getElementById('cameraStatus').classList.remove("text-emerald-400");
+      status.innerText = "Cámara Inactiva";
+      status.classList.remove("text-[#2d7a5d]", "font-medium");
+      status.classList.add("text-[#8c7365]");
       document.getElementById('btnToggleCamera').innerText = "Encender Cámara";
       document.getElementById('scanResultsCard').classList.add('hidden');
     }
 
-    // CLASIFICACIÓN CON EL MODELO ENTRENADO
     async function classifyFrameWithTeachableMachine() {
       if (!tmModel || !mediaStream) return;
 
@@ -746,20 +823,11 @@
       if (pet) {
         pet.currentGrams += grams;
 
-        // FORMATO DE FECHA Y HORA REAL EN REGISTROS DE CÁMARA
-        const now = new Date();
-        const day = String(now.getDate()).padStart(2, '0');
-        const month = String(now.getMonth() + 1).padStart(2, '0');
-        const year = now.getFullYear();
-        const hours = String(now.getHours()).padStart(2, '0');
-        const minutes = String(now.getMinutes()).padStart(2, '0');
-        const timeStr = `${day}/${month}/${year}, ${hours}:${minutes}`;
-
         historyLogs.push({
           id: Date.now(),
           petName: pet.name,
           grams: grams,
-          time: timeStr
+          time: formatDateTime()
         });
 
         saveToLocalStorage();
